@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Screen 3c: reports -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="kg.ecla.debttracker.controller.ReportsController" spacing="12">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <HBox spacing="12">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="Мне должны (всего)" styleClass="card-title"/>
+            <Label fx:id="owedToMeLabel" styleClass="card-value"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="Я должна (всего)" styleClass="card-title"/>
+            <Label fx:id="iOweLabel" styleClass="card-value"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="Чистый баланс" styleClass="card-title"/>
+            <Label fx:id="netLabel" styleClass="card-value"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="24" alignment="CENTER_LEFT" styleClass="counters">
+        <Label text="Всего долгов:"/><Label fx:id="totalCountLabel" styleClass="counter"/>
+        <Label text="Открытых:"/><Label fx:id="openCountLabel" styleClass="counter"/>
+        <Label text="Закрытых:"/><Label fx:id="closedCountLabel" styleClass="counter"/>
+        <Label text="Просроченных:"/><Label fx:id="overdueCountLabel" styleClass="counter"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Обновить" onAction="#refresh" minWidth="-Infinity"/>
+    </HBox>
+
+    <HBox spacing="12" VBox.vgrow="ALWAYS">
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Топ-5 должников" styleClass="section"/>
+            <TableView fx:id="topTable" VBox.vgrow="ALWAYS">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+                <placeholder><Label text="Никто вам не должен"/></placeholder>
+                <columns>
+                    <TableColumn fx:id="colTopName" text="Человек" prefWidth="160"/>
+                    <TableColumn fx:id="colTopCount" text="Открытых долгов" prefWidth="120"/>
+                    <TableColumn fx:id="colTopRemaining" text="Остаток, сом" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Просроченные долги" styleClass="section"/>
+            <TableView fx:id="overdueTable" VBox.vgrow="ALWAYS">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+                <placeholder><Label text="Просроченных долгов нет"/></placeholder>
+                <columns>
+                    <TableColumn fx:id="colOverduePerson" text="Человек" prefWidth="110"/>
+                    <TableColumn fx:id="colOverdueDescription" text="Описание" prefWidth="130"/>
+                    <TableColumn fx:id="colOverdueDue" text="Срок" prefWidth="85"/>
+                    <TableColumn fx:id="colOverdueDays" text="Дней" prefWidth="55"/>
+                    <TableColumn fx:id="colOverdueRemaining" text="Остаток, сом" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>
