@@ -1,0 +1,51 @@
+/* DebtTracker styles: calm neutral base, one accent colour, red for overdue. */
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-accent: #2f6f5e;
+    -fx-focus-color: #2f6f5e;
+    -fx-base: #f4f3ef;
+    -fx-background: #fbfaf7;
+}
+
+.auth-pane { -fx-background-color: #fbfaf7; }
+.title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1f3d35; }
+.hint { -fx-text-fill: #6b6b66; }
+.warning { -fx-text-fill: #8a5a00; }
+.error { -fx-text-fill: #b3261e; }
+.section { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1f3d35; }
+
+.button.primary {
+    -fx-background-color: #2f6f5e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+}
+.button.primary:hover { -fx-background-color: #285e50; }
+.button.primary:disabled { -fx-opacity: 0.5; }
+
+/* Debt table rows: overdue highlighted, closed dimmed. */
+.table-row-cell.overdue { -fx-background-color: #fbe4e1; }
+.table-row-cell.overdue:selected { -fx-background-color: #d9776c; }
+.table-row-cell.closed .text { -fx-fill: #9a9a94; }
+.table-row-cell.closed:selected .text { -fx-fill: white; }
+.money { -fx-alignment: CENTER-RIGHT; }
+
+.totals { -fx-text-fill: #3d3d3a; -fx-font-weight: bold; }
+.status-bar { -fx-background-color: #ebe9e3; }
+.status-bar .label { -fx-text-fill: #55554f; -fx-font-size: 12px; }
+
+/* Report cards */
+.card {
+    -fx-background-color: white;
+    -fx-border-color: #e2e0d9;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 12 16;
+    -fx-spacing: 4;
+}
+.card-title { -fx-text-fill: #6b6b66; }
+.card-value { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1f3d35; }
+.card-value.positive { -fx-text-fill: #2f7d4f; }
+.card-value.negative { -fx-text-fill: #b3261e; }
+.counter { -fx-font-weight: bold; -fx-font-size: 15px; }
