@@ -1,0 +1,19 @@
+# Build output
+target/
+dist/
+out/
+
+# Databases and backups (may contain personal data)
+*.db
+*.db-journal
+*.sqlite
+*.bak
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
