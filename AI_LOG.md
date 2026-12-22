@@ -86,3 +86,22 @@ Entry format: date · tool · purpose · prompt · what was kept / changed · ho
    by running the app again.
 
 **My check (Uma):** _to be written by me after I run the app and read the code._
+
+## 2026-12-22 — User guide draft, M1 proposal, small UI fix
+
+- **Tool:** Claude Code (Opus 5.5)
+- **Purpose:** day-2 work from the plan: the user guide (brief §5), the one-page M1 proposal,
+  and checking the screens again.
+- **Prompt (summary):** scheduled follow-up from the plan: "Write the user guide draft in Russian
+  following brief §5 with screenshots, the M1 proposal page, and an AI_LOG entry for today."
+- **Kept:** `docs/user-guide/user-guide.md` → `DebtTracker-User-Guide.pdf` (10 pages: install and
+  uninstall, account and login, every feature, backup and restore, forgotten password, common
+  problems), built with `docs/user-guide/build-pdf.sh`; `docs/proposal-M1.md`.
+- **Changed:** the login and setup windows were taller than their content (empty space at the
+  bottom in the screenshots), so their height was reduced.
+- **Checked:** while taking the screenshots the app was driven again: 5 wrong passwords showed the
+  30-second countdown with the button disabled; typing «айб» in search found both of Айбек's debts;
+  the «Просроченные» filter showed only the overdue debt; deleting a person with debts showed
+  «Сначала удалите или закройте долги этого человека (2 шт.)». The PDF was opened page by page.
+- **Still open:** the screenshots are from Linux; the final guide needs Windows screenshots,
+  including the installer and the FileChooser, after the `.exe` is built.
