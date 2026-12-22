@@ -28,14 +28,14 @@ public final class SceneNavigator {
     /** "Create account" on first run, otherwise the login screen. */
     public static void showStartScreen() {
         if (App.auth().isFirstRun()) {
-            show("setup.fxml", 460, 520);
+            show("setup.fxml", 460, 440);
         } else {
             showLogin();
         }
     }
 
     public static void showLogin() {
-        show("login.fxml", 460, 460);
+        show("login.fxml", 460, 380);
     }
 
     public static void showMain() {
