@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Screen 2: login. Nothing else is reachable before it. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="kg.ecla.debttracker.controller.LoginController"
+      styleClass="auth-pane" spacing="8">
+    <padding><Insets top="28" right="44" bottom="28" left="44"/></padding>
+
+    <Label text="DebtTracker" styleClass="title"/>
+    <Label text="Кто кому должен. Войдите, чтобы увидеть данные." wrapText="true" styleClass="hint"/>
+
+    <Label text="Имя пользователя"/>
+    <TextField fx:id="usernameField"/>
+    <Label text="Пароль"/>
+    <PasswordField fx:id="passwordField" onAction="#onLogin"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button fx:id="loginButton" text="Войти" defaultButton="true"
+                onAction="#onLogin" styleClass="primary" minWidth="-Infinity"/>
+        <ProgressIndicator fx:id="progress" visible="false" prefWidth="24" prefHeight="24"/>
+    </HBox>
+    <Label fx:id="errorLabel" styleClass="error" wrapText="true" minHeight="-Infinity"/>
+    <Hyperlink text="Забыли пароль?" onAction="#onForgotPassword"/>
+</VBox>

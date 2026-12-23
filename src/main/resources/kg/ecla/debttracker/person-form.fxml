@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Screen 4: add / edit a person (modal) -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="kg.ecla.debttracker.controller.PersonFormController"
+      spacing="10" prefWidth="440" styleClass="form">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="-Infinity"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Имя *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="nameField" promptText="Например, Айбек" prefWidth="300"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Телефон" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="phoneField" promptText="+996 555 123 456"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Заметка" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextArea fx:id="noteArea" prefRowCount="4" wrapText="true" promptText="До 500 символов"
+                  GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label text="Телефон и заметка хранятся в зашифрованном виде." styleClass="hint"/>
+    <Label fx:id="errorLabel" styleClass="error" wrapText="true" minHeight="-Infinity"/>
+    <HBox spacing="8" alignment="CENTER_RIGHT">
+        <Button text="Отмена" cancelButton="true" onAction="#onCancel" minWidth="-Infinity"/>
+        <Button text="Сохранить" defaultButton="true" onAction="#onSave" styleClass="primary" minWidth="-Infinity"/>
+    </HBox>
+</VBox>

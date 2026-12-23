@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Screen 7: one payment (modal) -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="kg.ecla.debttracker.controller.PaymentFormController"
+      spacing="10" prefWidth="460" styleClass="form">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <Label fx:id="hintLabel" styleClass="section"/>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="-Infinity"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Сумма, сом *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <HBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="1">
+            <TextField fx:id="amountField" prefWidth="130"/>
+            <Button text="Погасить полностью" onAction="#onPayAll" minWidth="-Infinity"/>
+        </HBox>
+        <Label text="Дата *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="datePicker" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" styleClass="error" wrapText="true" minHeight="-Infinity"/>
+    <HBox spacing="8" alignment="CENTER_RIGHT">
+        <Button text="Отмена" cancelButton="true" onAction="#onCancel" minWidth="-Infinity"/>
+        <Button text="Сохранить" defaultButton="true" onAction="#onSave" styleClass="primary" minWidth="-Infinity"/>
+    </HBox>
+</VBox>

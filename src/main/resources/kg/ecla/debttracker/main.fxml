@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.input.KeyCodeCombination?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<!-- Screen 3: main window with three tabs, each tab is its own FXML file -->
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="kg.ecla.debttracker.controller.MainController">
+    <top>
+        <MenuBar>
+            <Menu text="Файл">
+                <MenuItem text="Новый долг" onAction="#onNewDebt">
+                    <accelerator><KeyCodeCombination code="N" shortcut="DOWN" alt="UP" control="UP" meta="UP" shift="UP"/></accelerator>
+                </MenuItem>
+                <SeparatorMenuItem/>
+                <MenuItem text="Создать резервную копию…" onAction="#onBackup"/>
+                <MenuItem text="Восстановить из копии…" onAction="#onRestore"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Выйти из аккаунта" onAction="#onLogout">
+                    <accelerator><KeyCodeCombination code="L" shortcut="DOWN" alt="UP" control="UP" meta="UP" shift="UP"/></accelerator>
+                </MenuItem>
+                <MenuItem text="Выход" onAction="#onExit"/>
+            </Menu>
+            <Menu text="Справка">
+                <MenuItem text="О программе" onAction="#onAbout"/>
+                <MenuItem text="Где хранятся данные" onAction="#onDataLocation"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+            <Tab fx:id="debtsTab" text="Долги">
+                <fx:include fx:id="debtsView" source="debts-tab.fxml"/>
+            </Tab>
+            <Tab fx:id="peopleTab" text="Люди">
+                <fx:include fx:id="peopleView" source="people-tab.fxml"/>
+            </Tab>
+            <Tab fx:id="reportsTab" text="Отчёты">
+                <fx:include fx:id="reportsView" source="reports-tab.fxml"/>
+            </Tab>
+        </TabPane>
+    </center>
+    <bottom>
+        <HBox styleClass="status-bar">
+            <padding><Insets top="4" right="10" bottom="4" left="10"/></padding>
+            <Label fx:id="statusLabel"/>
+        </HBox>
+    </bottom>
+</BorderPane>
