@@ -105,3 +105,26 @@ Entry format: date · tool · purpose · prompt · what was kept / changed · ho
   «Сначала удалите или закройте долги этого человека (2 шт.)». The PDF was opened page by page.
 - **Still open:** the screenshots are from Linux; the final guide needs Windows screenshots,
   including the installer and the FileChooser, after the `.exe` is built.
+
+## 2026-12-23 — Presentation slides and screencast script
+
+- **Tool:** Claude Code (Opus 5.5)
+- **Purpose:** day-3 work from the plan: the 8–10 slide presentation (brief §5, §7) and a
+  screencast script that covers every item the brief lists for the video.
+- **Prompt (summary):** scheduled follow-up from the plan: "Make the presentation slides with an
+  honest AI slide and a 5–8 minute screencast script, and add an AI_LOG entry for today."
+- **Kept:** a 10-slide deck in Russian (problem, main screen, features, database, security,
+  backup/installer, tests, AI use, results) with speaker notes, made as a Claude slides artifact
+  from the repository screenshots; `docs/screencast-script-ru.md` (9 scenes with timings and
+  what to say).
+- **Changed:** the first version of the AI slide listed only the AI's mistakes; the brief (§5)
+  asks for what worked, what went wrong and how it was checked, so a "what worked" line was added.
+  The first screencast draft used button names from memory («Резервная копия», «Добавить платёж»);
+  they were corrected to the real labels from the FXML files («Создать резервную копию…»,
+  «Добавить погашение», «Восстановить из копии…»).
+- **Checked:** every screencast item against the brief §5 list (install from .exe, first-run
+  account, wrong password, every feature, encrypted columns in a DB viewer, backup → delete →
+  restore, a short look at the code); the numbers on the tests slide against `ReportServiceTest`
+  (SRS 7.6 control set); the slides were looked at as rendered images.
+- **Still open:** the AI slide has a placeholder for what I checked myself; the screencast must be
+  recorded on Windows after the installer is built.
