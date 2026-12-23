@@ -121,6 +121,7 @@ need Java, and it adds a Start-menu entry and a desktop shortcut.
 - [User guide (PDF)](docs/user-guide/DebtTracker-User-Guide.pdf) — draft, Windows screenshots to follow
 - [M1 proposal](docs/proposal-M1.md)
 - Screencast: *link will be added*
+- [Screencast script (Russian)](docs/screencast-script-ru.md) — scene-by-scene plan covering every item in brief §5
 - [AI Use Log](AI_LOG.md)
 
 ## Known limitations
